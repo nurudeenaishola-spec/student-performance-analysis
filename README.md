@@ -2,24 +2,15 @@
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](Student_Performance_Analysis.ipynb)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-ML_Baseline-F7931E?logo=scikitlearn&logoColor=white)](src/analysis.py)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)](app.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 ## Project Description
 
-A Python-based exploratory data analysis system using **NumPy**, **Pandas**, and **Matplotlib** to analyse 1,000 student examination records across Mathematics, Reading, and Writing, compute statistical metrics, classify student performance tiers, and visualise academic trends.
+A Python-based exploratory data analysis, demographic investigation, interactive **Streamlit** dashboard, and **scikit-learn** predictive modeling project over **1,000 student examination records** across Mathematics, Reading, and Writing.
 
-## Dataset
-
-- **Source:** Students Performance in Exams dataset (Kaggle) — included locally as [`StudentsPerformance.csv`](StudentsPerformance.csv)
-- **Size:** 1,000 student records across 8 attributes (demographics, test preparation, and 3 subject scores)
-
-## Python Libraries Used
-
-- **NumPy** — Array operations, mean, min/max, standard deviation, and conditional classification (`np.select`)
-- **Pandas** — DataFrame exploration, missing-value checks, student-level averages, and category distributions
-- **Matplotlib** — Subject comparison bar chart, performance tier pie chart, and score distribution histogram
-
-## Key Statistical Findings
+## Key Statistical & Demographic Findings
 
 | Subject | Average Score | Highest | Lowest | Std. Deviation |
 | :--- | :---: | :---: | :---: | :---: |
@@ -27,14 +18,11 @@ A Python-based exploratory data analysis system using **NumPy**, **Pandas**, and
 | **Reading** | 69.17 | 100 | 17 | 14.59 |
 | **Writing** | 68.05 | 100 | 10 | 15.19 |
 
-### Performance Category Breakdown
-
-| Category | Criteria (Average Score) | Students | Share |
-| :--- | :---: | :---: | :---: |
-| **Excellent** | 80 – 100 | 198 | 19.8% |
-| **Good** | 70 – 79.99 | 261 | 26.1% |
-| **Average** | 50 – 69.99 | 438 | 43.8% |
-| **Needs Improvement** | Below 50 | 103 | 10.3% |
+- **Performance Tiers:** `19.8%` Excellent (80+), `26.1%` Good (70–79.9), `43.8%` Average (50–69.9), and `10.3%` Needs Improvement (<50).
+- **Test Preparation Impact:** Students who completed the test preparation course scored **72.67** overall on average vs. **65.04** for those who did not (**+7.63 points**).
+- **Predictive Modeling (`src/analysis.py`):** Predicting Mathematics score from demographic features + Reading & Writing scores:
+  - **Linear Regression:** **$R^2 = 0.8804$**, $\text{MAE} = 4.21$ points
+  - **Random Forest Regressor:** **$R^2 = 0.8528$**, $\text{MAE} = 4.63$ points
 
 ## Visualisations
 
@@ -42,36 +30,52 @@ A Python-based exploratory data analysis system using **NumPy**, **Pandas**, and
 | :---: | :---: |
 | ![Average Scores by Subject](images/subject_averages.png) | ![Score Histogram](images/score_histogram.png) |
 
+| Demographic & Parental Education Impact | Subject Correlation Matrix |
+| :---: | :---: |
+| ![Demographic & Test Prep Impact](images/test_prep_impact.png) | ![Subject Correlation Heatmap](images/correlation_heatmap.png) |
+
 <p align="center">
-  <img src="images/performance_distribution.png" alt="Student Performance Category Distribution" width="480">
+  <img src="images/performance_distribution.png" alt="Student Performance Category Distribution" width="420">
 </p>
 
 ## Getting Started Locally
 
-1. Clone the repository:
+1. Clone and install dependencies:
    ```bash
    git clone https://github.com/nurudeenaishola-spec/student-performance-analysis.git
    cd student-performance-analysis
-   ```
-
-2. Install dependencies:
-   ```bash
    pip install -r requirements.txt
    ```
 
-3. Launch Jupyter Notebook:
+2. Launch the interactive **Streamlit** analytics & prediction dashboard:
+   ```bash
+   streamlit run app.py
+   ```
+
+3. Or run the portable **Jupyter Notebook** locally (or on Google Colab):
    ```bash
    jupyter notebook Student_Performance_Analysis.ipynb
    ```
-   *(Note: Cell 1 includes an optional Google Colab `files.upload()` helper—skip Cell 1 when running locally since `StudentsPerformance.csv` is already in the project root.)*
+
+4. Regenerate charts or run the automated unit tests:
+   ```bash
+   python3 -m src.analysis
+   python3 -m unittest discover -s tests -v
+   ```
 
 ## Project Structure
 
 ```text
 student-performance-analysis/
-├── Student_Performance_Analysis.ipynb  # Analysis & visualisation notebook
+├── src/
+│   ├── __init__.py
+│   └── analysis.py                     # Reusable EDA, charts & scikit-learn pipelines
+├── tests/
+│   └── test_analysis.py                # Automated unittest suite
+├── images/                             # Generated high-DPI Matplotlib visualisations
+├── Student_Performance_Analysis.ipynb  # Portable notebook (local & Colab)
+├── app.py                              # Interactive Streamlit dashboard + ML predictor
 ├── StudentsPerformance.csv             # Exam dataset (1,000 records)
-├── images/                             # Exported Matplotlib visualisations
 ├── requirements.txt                    # Python package dependencies
 ├── LICENSE                             # MIT License
 └── README.md                           # Project documentation
@@ -79,5 +83,4 @@ student-performance-analysis/
 
 ## Author
 
-**Nurudeen Ishola Adeola**  
-Computer Engineering — Obafemi Awolowo University
+**Nurudeen Ishola Adeola** — Computer Engineering, Obafemi Awolowo University
